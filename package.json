@@ -1,0 +1,42 @@
+{
+  "name": "industrial-cycle-analyzer",
+  "version": "1.0.0",
+  "description": "Aplicación fullstack para análisis de tiempo ciclo en operaciones industriales usando pose estimation",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "nodemon server/index.js",
+    "dev:client": "cd client && npm run dev",
+    "build": "cd client && npm run build",
+    "start": "node server/index.js",
+    "install:all": "npm install && cd client && npm install",
+    "setup": "npm run install:all && npm run init:db"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "multer": "^1.4.5-lts.1",
+    "sqlite3": "^5.1.6",
+    "ffmpeg-static": "^5.2.0",
+    "fluent-ffmpeg": "^2.1.2",
+    "uuid": "^9.0.1",
+    "csv-parser": "^3.0.0",
+    "exceljs": "^4.4.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "concurrently": "^8.2.0"
+  },
+  "keywords": [
+    "industrial",
+    "pose-estimation",
+    "video-analysis",
+    "cycle-time",
+    "manufacturing"
+  ],
+  "author": "MiniMax Agent",
+  "license": "MIT"
+}

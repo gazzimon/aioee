@@ -1,0 +1,323 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Global Styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0A0A0A;
+  color: #E4E4E7;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141414;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3F3F46;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #52525B;
+}
+
+/* Custom Components */
+.glow-effect {
+  box-shadow: 0 0 12px 2px rgba(0, 122, 255, 0.4);
+}
+
+.glow-effect:hover {
+  box-shadow: 0 0 16px 4px rgba(0, 122, 255, 0.6);
+}
+
+/* Video Player Customization */
+video {
+  outline: none;
+}
+
+video::-webkit-media-controls-panel {
+  background-color: rgba(20, 20, 20, 0.9);
+}
+
+/* Form Elements */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-track {
+  background: #3F3F46;
+  height: 6px;
+  border-radius: 3px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #007AFF;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid #141414;
+}
+
+input[type="range"]::-moz-range-track {
+  background: #3F3F46;
+  height: 6px;
+  border-radius: 3px;
+  border: none;
+}
+
+input[type="range"]::-moz-range-thumb {
+  background: #007AFF;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid #141414;
+}
+
+/* Custom Checkbox */
+input[type="checkbox"] {
+  appearance: none;
+  background-color: #141414;
+  border: 1px solid #3F3F46;
+  border-radius: 4px;
+  width: 16px;
+  height: 16px;
+  position: relative;
+  cursor: pointer;
+}
+
+input[type="checkbox"]:checked {
+  background-color: #007AFF;
+  border-color: #007AFF;
+}
+
+input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Custom Radio */
+input[type="radio"] {
+  appearance: none;
+  background-color: #141414;
+  border: 1px solid #3F3F46;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  position: relative;
+  cursor: pointer;
+}
+
+input[type="radio"]:checked {
+  background-color: #007AFF;
+  border-color: #007AFF;
+}
+
+input[type="radio"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* Select Styling */
+select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23A1A1AA' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+}
+
+/* Button Hover Effects */
+.btn-primary {
+  @apply bg-primary-500 hover:bg-primary-400 text-white font-medium py-2 px-4 rounded-lg transition-all duration-250;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Card Hover Effects */
+.card-hover {
+  @apply transition-all duration-300 ease-out;
+}
+
+.card-hover:hover {
+  transform: scale(1.02);
+  border-color: #3F3F46;
+}
+
+/* Loading Animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Timeline Styles */
+.timeline-container {
+  position: relative;
+  width: 100%;
+  height: 64px;
+}
+
+.timeline-track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #3F3F46;
+  border-radius: 2px;
+  transform: translateY(-50%);
+}
+
+.timeline-cycle {
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s ease-out;
+}
+
+.timeline-cycle:hover {
+  transform: scaleY(1.5);
+}
+
+.timeline-current-time {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #007AFF;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Chart Styling */
+.recharts-tooltip-wrapper {
+  border-radius: 8px !important;
+  border: 1px solid #3F3F46 !important;
+}
+
+/* Status Indicators */
+.status-validated {
+  @apply bg-success-500/10 text-success-500;
+}
+
+.status-detected {
+  @apply bg-warning-500/10 text-warning-500;
+}
+
+.status-manual {
+  @apply bg-primary-500/10 text-primary-500;
+}
+
+.status-rejected {
+  @apply bg-error-500/10 text-error-500;
+}
+
+/* Responsive Typography */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+  
+  h2 {
+    font-size: 1.25rem;
+  }
+  
+  h3 {
+    font-size: 1.125rem;
+  }
+}
+
+/* Custom Focus Styles */
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #007AFF;
+  outline-offset: 2px;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .text-neutral-500 {
+    color: #A1A1AA;
+  }
+  
+  .border-neutral-700 {
+    border-color: #52525B;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+}
